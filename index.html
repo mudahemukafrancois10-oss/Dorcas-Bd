@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe6f0">
+<title>Happy Birthday Dorcas Munyana!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;display:grid;place-items:center;padding:22px;
+font-family:Georgia,serif;color:#713b58;background:linear-gradient(135deg,#fff5f9,#fbd8e8,#fcefdc);
+background-size:300% 300%;animation:bg 12s ease infinite}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.card{position:relative;z-index:2;width:min(100%,540px);padding:30px 22px;text-align:center;
+background:#ffffffdf;border:1px solid #f4c3d7;border-radius:30px;box-shadow:0 20px 65px #9e527333}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c05b8b}
+h1{font-size:clamp(31px,8vw,46px);line-height:1.12;color:#b34479;margin:13px 0}
+.subtitle{font:16px/1.6 Arial,sans-serif;color:#80566b}
+.cake{font-size:48px;animation:bounce 1.8s ease-in-out infinite}
+.gift{font-size:100px;margin:8px 0 18px;display:inline-block;transform-origin:bottom;animation:wiggle 2.3s ease-in-out infinite;filter:drop-shadow(0 9px 9px #b64b8040)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-8deg) scale(1.04)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(0) scale(1)}}
+button{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(120deg,#e66d9e,#b13d79);
+color:white;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 9px 22px #b94c8050;transition:transform .2s}
+button:hover{transform:translateY(-3px) scale(1.03)}
+.message{display:none;margin-top:24px;padding-top:22px;border-top:1px solid #f1cada;
+font:16px/1.8 Arial,sans-serif;animation:reveal 1s ease both}
+.message h2{font: bold 27px Georgia,serif;color:#b44979;margin:0 0 12px}
+.message p{margin:12px 0}
+.signature{font:italic 20px Georgia,serif;color:#b44979;margin-top:18px}
+.note{font:12px Arial,sans-serif;color:#a77b8e;margin-top:22px}
+.float{position:fixed;bottom:-80px;z-index:1;pointer-events:none;animation:floatUp linear infinite;opacity:.8}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-120vh) rotate(25deg);opacity:0}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sparkle{position:fixed;z-index:3;pointer-events:none;animation:burst 1.8s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="kicker">A magical little surprise ✨</div>
+  <div class="cake" aria-hidden="true">🎂</div>
+  <h1>Happy Birthday,<br>Dorcas Munyana! 💗</h1>
+  <p class="subtitle">Today is all about celebrating YOU.<br>A special message is waiting inside…</p>
+  <div class="gift" aria-hidden="true">🎁</div>
+  <div><button id="openBtn">Tap to open your gift 💝</button></div>
+  <section class="message" id="message" aria-live="polite">
+    <h2>To a wonderful girl, Dorcas 🌷</h2>
+    <p>May your special day be filled with happiness, laughter, love, and beautiful memories.</p>
+    <p>May this new chapter bring you endless blessings, good health, success, and countless reasons to smile. May the dreams in your heart find their way to reality.</p>
+    <p>Keep shining, keep smiling, and never forget how special you are. You deserve all the beautiful things life has to offer.</p>
+    <p><strong>Happy Birthday once again! 🥳🎉</strong></p>
+    <div class="signature">With warm wishes and lots of love ❤️</div>
+  </section>
+  <div class="note">Made with care, especially for Dorcas Munyana 🌸</div>
+</main>
+<script>
+const symbols=['🎈','💗','✨','🌸','💕','🎊'];
+for(let i=0;i<18;i++){
+ const el=document.createElement('span');el.className='float';
+ el.textContent=symbols[i%symbols.length];el.style.left=(Math.random()*100)+'vw';
+ el.style.animationDuration=(9+Math.random()*11)+'s';
+ el.style.animationDelay=(-Math.random()*18)+'s';
+ el.style.fontSize=(20+Math.random()*22)+'px';document.body.appendChild(el);
+}
+document.getElementById('openBtn').addEventListener('click',function(){
+ document.getElementById('message').style.display='block';
+ this.textContent='Your gift is open! 💖';this.disabled=true;
+ for(let i=0;i<42;i++){
+  const s=document.createElement('span');s.className='sparkle';
+  s.textContent=['💖','✨','🌷','🎉','💕'][i%5];
+  s.style.left='50%';s.style.top='45%';
+  s.style.setProperty('--x',(Math.random()*440-220)+'px');
+  s.style.setProperty('--y',(Math.random()*440-220)+'px');
+  s.style.fontSize=(17+Math.random()*20)+'px';document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1900);
+ }
+});
+</script>
+</body>
+</html>
